@@ -1,0 +1,35 @@
+# Consulta 04: Análise de falhas de autenticação por processo
+
+# Objetivo:
+Identificar os processos associados aos eventos de falha de autenticação registrados no Linux.
+
+# Explicação dos filtros e comandos:
+
+# index=soc_lab:
+Seleciona os eventos armazenados no índice soc_lab.
+
+# sourcetype=linux_secure:
+Filtra os registros de segurança do Linux.
+
+# "authentication failure":
+Busca eventos que contenham essa expressão.
+
+# | rex:
+Utiliza expressões regulares para extrair informações dos logs.
+
+# pam_unix\((?<process>[^:]+):
+Identifica o nome do processo registrado após pam_unix(.
+Armazena o resultado no campo process.
+
+# | stats count by process:
+Conta os eventos agrupados por processo.
+
+# | sort - count:
+Ordena os resultados da maior para a menor quantidade.
+
+# Consulta SPL:
+
+index=soc_lab sourcetype=linux_secure "authentication failure"
+| rex "pam_unix\((?<process>[^:]+)"
+| stats count by process
+| sort - count
