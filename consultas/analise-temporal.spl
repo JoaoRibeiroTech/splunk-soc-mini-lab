@@ -1,0 +1,39 @@
+# Consulta 03: Análise temporal das falhas de autenticação
+
+# Objetivo:
+Visualizar a distribuição das falhas de autenticação ao longo do tempo, separando os eventos por usuário.
+
+# Explicação dos filtros e comandos:
+
+# index=soc_lab:
+Seleciona os eventos armazenados no índice soc_lab.
+
+# sourcetype=linux_secure:
+Filtra os registros classificados como logs de segurança do Linux.
+
+# "authentication failure":
+Busca eventos que contenham essa expressão.
+
+# | rex:
+Utiliza uma expressão regular para extrair informações do evento.
+
+# user=(?<user>\S+):
+Extrai o nome do usuário e o armazena no campo user.
+
+# | timechart:
+Cria uma análise dos eventos ao longo do tempo.
+
+# span=1m:
+Agrupa os eventos em intervalos de um minuto.
+
+# count:
+Conta a quantidade de eventos em cada intervalo.
+
+# by user:
+Separa os resultados de acordo com cada usuário.
+
+# Consulta SPL:
+
+index=soc_lab sourcetype=linux_secure "authentication failure"
+| rex "user=(?<user>\S+)"
+| timechart span=1m count by user
