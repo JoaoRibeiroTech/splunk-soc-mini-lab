@@ -1,0 +1,24 @@
+# Consulta 02: Identificação de usuários envolvidos em falhas
+
+# Objetivo:
+Extrair os nomes dos usuários dos registros e contabilizar
+a quantidade de eventos associados a cada usuário.
+
+# Explicação:
+
+# rex:
+Extrai informações utilizando expressões regulares.
+
+# user=(?<user>\S+):
+Captura o conteúdo após user= e armazena no campo user.
+
+# stats count by user:
+Conta os eventos agrupados por usuário.
+
+# sort - count:
+Ordena os resultados da maior para a menor quantidade.
+
+index=soc_lab sourcetype=linux_secure "authentication failure"
+| rex "user=(?<user>\S+)"
+| stats count by user
+| sort - count
