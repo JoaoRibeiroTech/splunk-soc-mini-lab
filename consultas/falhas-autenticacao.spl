@@ -1,8 +1,7 @@
 # Consulta 01: Investigação de falhas de autenticação
 
 # Objetivo:
-## Localizar eventos relacionados a falhas de autenticação
-## registrados no Linux e armazenados no Splunk.
+Localizar eventos relacionados a falhas de autenticação registrados no Linux e armazenados no Splunk.
 
 # Explicação dos filtros e comandos:
 
