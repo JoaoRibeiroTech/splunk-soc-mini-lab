@@ -1,0 +1,20 @@
+# Consulta 01: Investigação de falhas de autenticação
+
+# Objetivo:
+## Localizar eventos relacionados a falhas de autenticação
+## registrados no Linux e armazenados no Splunk.
+
+# Explicação dos filtros e comandos:
+
+# index=soc_lab:
+Seleciona os eventos armazenados no índice soc_lab.
+
+# sourcetype=linux_secure:
+Filtra registros classificados como logs de segurança do Linux.
+
+# "authentication failure":
+Procura eventos que contenham essa expressão.
+
+# Consulta SPL:
+
+index=soc_lab sourcetype=linux_secure "authentication failure"
